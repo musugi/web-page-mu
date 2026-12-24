@@ -1,0 +1,38 @@
+{{/* Usage (copy lives in content, not here):
+     {{< paper title="…" coauthors="**with** …" topics="key|Label;key|Label" image="img/x.png" alt="…" caption="…" >}}
+     Abstract in Markdown.
+     {{< /paper >}} */}}
+{{ $topics := slice }}
+{{ with .Get "topics" }}
+  {{ range split . ";" }}
+    {{ $parts := split (trim . " ") "|" }}
+    {{ $key := trim (index $parts 0) " " }}
+    {{ $label := $key }}{{ if gt (len $parts) 1 }}{{ $label = trim (index $parts 1) " " }}{{ end }}
+    {{ if $key }}{{ $topics = $topics | append (dict "key" $key "label" $label) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $keys := slice }}{{ range $topics }}{{ $keys = $keys | append .key }}{{ end }}
+<article class="sg-paper" data-topics="{{ delimit $keys " " }}">
+  {{ with .Get "image" }}
+    {{ $img := resources.Get . }}
+    {{ if $img }}
+      {{ $small := $img.Resize "640x" }}
+      <figure class="sg-paper-fig">
+        <img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $.Get "alt" }}" loading="lazy" decoding="async">
+        {{ with $.Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
+    {{ else }}
+      {{ warnf "paper shortcode: image %q not found in assets/" . }}
+    {{ end }}
+  {{ end }}
+  <div class="sg-paper-body">
+    <h3 class="sg-paper-title">{{ .Get "title" }}</h3>
+    {{ with .Get "coauthors" }}<p class="sg-paper-with">{{ . | markdownify }}</p>{{ end }}
+    {{ with $topics }}
+      <ul class="sg-paper-tags">
+        {{ range . }}<li><a class="sg-badge" href="#{{ .key }}" data-topic="{{ .key }}">{{ .label }}</a></li>{{ end }}
+      </ul>
+    {{ end }}
+    <div class="sg-paper-abstract">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+  </div>
+</article>

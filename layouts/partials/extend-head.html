@@ -5,3 +5,5 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="{{ "img/chibi/chibi-head.png" | relURL }}">
 <meta name="theme-color" content="#ffffff">
+{{ $pf := resources.Get "js/paper-filter.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $pf.RelPermalink }}" integrity="{{ $pf.Data.Integrity }}" defer></script>

@@ -82,5 +82,31 @@ Tailwind classes such as `text-primary-600`. Refer to colors by token, never by 
 
 ## Customizations
 
-None yet. If you add any, record them here first. Typical cases are a custom scheme in
+Record any customization here first. Typical cases are a custom scheme in
 `assets/css/schemes/<name>.css` with `colorScheme` set to it, or `assets/css/custom.css`.
+(Note: `custom.css` already holds the chibi/motion layer and the `sg-*` styles, which are not yet
+documented in this file.)
+
+### Paper cards with topic filter (Research page)
+
+Why: the Research page lists working papers. Each paper gets a card, topic badges, and a topic
+filter so visitors can narrow the list as it grows. Blowfish has no filterable card list, so this
+is a small custom shortcode, style block, and script.
+
+- **Content stays in Markdown.** Each paper is a `{{< paper >}}` shortcode in `research.md` /
+  `research.ja.md`. Params: `title`, `coauthors`, `topics` (`key|Label;key|Label`), optional
+  `image`/`alt`/`caption`; the abstract is the shortcode body. `{{< paper-filter >}}` takes the UI
+  strings (`label`, `all`, `count`, `empty`) as params. No copy lives in templates. Topic `key`s are
+  shared across languages; labels are per language.
+- **Card:** horizontal at `md` and up (image left, text right), stacked below `md`. Border
+  `--sg-line`, radius `.75rem`; border turns `--sg-link` on hover. The image is optional.
+- **Badges:** same look as Blowfish's `badge` (small, rounded-md, 1px `primary-400` border,
+  `primary-700` text; dark: `primary-600` / `primary-400`). Clicking one filters by that topic.
+- **Filter buttons:** pill shape like `.sg-skill`; inactive = `--sg-line` outline; active = ink fill
+  (`--sg-ink`) with white text, matching the button-shortcode style. Multi-select; "All" clears.
+  Each button shows its paper count. State is kept in the URL hash (`#key1,key2`).
+- **No-JS:** all papers and badges are visible; the filter bar stays hidden.
+- **Files:** `layouts/shortcodes/paper.html`, `layouts/shortcodes/paper-filter.html`,
+  `assets/js/paper-filter.js` (loaded from `layouts/partials/extend-head.html`), and a
+  "Paper cards" block in `assets/css/custom.css`. Colors use existing `--sg-*` variables and
+  Blowfish `--color-*` tokens only.

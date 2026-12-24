@@ -1,0 +1,13 @@
+{{/* Usage: {{< paper-filter label="…" all="…" count="Showing {shown} of {total}" empty="…" >}}
+     Buttons are built by assets/js/paper-filter.js from the cards' data-topics and badge labels. */}}
+<div class="sg-filter" hidden
+     data-all="{{ .Get "all" }}"
+     data-count="{{ .Get "count" }}"
+     data-empty="{{ .Get "empty" }}">
+  <div class="sg-filter-head">
+    <span class="sg-filter-label">{{ .Get "label" }}</span>
+    <span class="sg-filter-count" aria-live="polite"></span>
+  </div>
+  <div class="sg-filter-buttons" role="group" aria-label="{{ .Get "label" }}"></div>
+  <p class="sg-filter-empty" hidden></p>
+</div>
